@@ -5,6 +5,7 @@ import { L } from './logos'
 
 /* ====== EDIT YOUR DATA HERE ====== */
 const EMAIL = 'hariharanhsl366@gmail.com'
+const GMAIL_LINK = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}`
 const WORDS = ['Full Stack Developer', 'MERN Stack Developer', 'React.js Developer', 'UI/UX Enthusiast']
 const NAV = [['about', 'About'], ['skills', 'Skills'], ['work', 'Experience'], ['projects', 'Projects'], ['contact', 'Contact']]
 const STATS = [['6', 'Internships'], ['5', 'Projects Built'], ['8.00', 'CGPA'], ['2026', 'B.Tech Graduate']]
@@ -227,9 +228,9 @@ function Contact() {
         <div className="info tilt">
           <h3>Let’s talk</h3>
           <a href="tel:+919360242015">📞 +91 9360242015</a>
-          <a href={'mailto:' + EMAIL}>✉️ {EMAIL}</a>
+          <a href={GMAIL_LINK} target="_blank" rel="noopener noreferrer">✉️ {EMAIL}</a>
           <a href="https://linkedin.com/in/hariharan2619" target="_blank" rel="noopener noreferrer">🔗 linkedin.com/in/hariharan2619</a>
-          <a href="https://github.com/sjjjal" target="_blank" rel="noopener noreferrer">💻 github.com/sjjjal</a>
+          <a href="https://github.com/hariharan-hsl/" target="_blank" rel="noopener noreferrer">💻 github.com/hariharan-hsl</a>
         </div>
       </div>
       <div className={'toast' + (notice ? ' show' : '') + (notice && notice.type === 'error' ? ' error' : '')} role="status" aria-live="polite">
@@ -264,6 +265,20 @@ export default function App() {
             <p className="sub"><span className="cur">{typed}</span></p>
             <p className="about" style={{ fontSize: 15 }}>I build scalable, responsive web apps with the MERN stack: clean APIs, secure authentication and dynamic UIs.</p>
             <div className="btns"><a className="btn" href={`${import.meta.env.BASE_URL}Hariharan.pdf`} download="Hariharan.pdf">Resume</a><a className="btn o" href="#projects">View Projects</a></div>
+            <div className="social-links" aria-label="Profile links">
+              <a className="social-link linkedin" href="https://linkedin.com/in/hariharan2619" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12Zm1.78 13.02H3.56V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.23 0Z" /></svg>
+                <span>LinkedIn</span>
+              </a>
+              <a className="social-link github" href="https://github.com/hariharan-hsl/" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.64-1.24-1.64-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.71 2.63 1.22 3.27.93.1-.72.39-1.22.71-1.5-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.62 5.23-5.11 5.51.4.35.76 1.03.76 2.08v3.09c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" /></svg>
+                <span>GitHub</span>
+              </a>
+              <a className="social-link email" href={GMAIL_LINK} target="_blank" rel="noopener noreferrer" aria-label="Email Hariharan with Gmail">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 17V7A1.5 1.5 0 0 1 3 5.5Z" /><path d="m2.5 7 9.5 7L21.5 7" /></svg>
+                <span>Email</span>
+              </a>
+            </div>
           </div>
           <div className="visual"><Hero3D /><img className="ph" alt="Hariharan" src={photo} /></div>
         </section>
