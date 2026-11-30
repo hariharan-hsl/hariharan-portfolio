@@ -188,28 +188,42 @@ function Contact() {
   const [f, setF] = useState({ n: '', e: '', m: '' })
   const [ok, setOk] = useState('')
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value })
+
+  useEffect(() => {
+    if (!ok) return
+    const timer = window.setTimeout(() => setOk(''), 3000)
+    return () => window.clearTimeout(timer)
+  }, [ok])
+
   const submit = (e) => {
     e.preventDefault()
-    location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Portfolio message from ' + f.n)}&body=${encodeURIComponent(f.m + '\n\n– ' + f.n + ' (' + f.e + ')')}`
-    setOk('Opening your email app… thank you!')
+    const subject = encodeURIComponent(`Portfolio message from ${f.n}`)
+    const body = encodeURIComponent(`Name: ${f.n}\nEmail: ${f.e}\n\n${f.m}`)
+    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`
+    setOk('Email draft opened successfully!')
+    setF({ n: '', e: '', m: '' })
   }
   return (
-    <div className="contact">
-      <form onSubmit={submit}>
-        <label>Your Name<input required value={f.n} onChange={set('n')} placeholder="What’s your name?" /></label>
-        <label>Your Email<input type="email" required value={f.e} onChange={set('e')} placeholder="What’s your email?" /></label>
-        <label>Your Message<textarea rows="5" required value={f.m} onChange={set('m')} placeholder="What would you like to say?" /></label>
-        <button className="btn" type="submit">Send</button>
-        <small style={{ color: 'var(--mut)' }}>{ok}</small>
-      </form>
-      <div className="info tilt">
-        <h3>Let’s talk</h3>
-        <a href="tel:+919360242015">📞 +91 9360242015</a>
-        <a href={'mailto:' + EMAIL}>✉️ {EMAIL}</a>
-        <a href="https://linkedin.com/in/hariharan2619" target="_blank" rel="noopener noreferrer">🔗 linkedin.com/in/hariharan2619</a>
-        <a href="https://github.com/sjjjal" target="_blank" rel="noopener noreferrer">💻 github.com/sjjjal</a>
+    <>
+      <div className="contact">
+        <form onSubmit={submit}>
+          <label>Your Name<input required value={f.n} onChange={set('n')} placeholder="What’s your name?" /></label>
+          <label>Your Email<input type="email" required value={f.e} onChange={set('e')} placeholder="What’s your email?" /></label>
+          <label>Your Message<textarea rows="5" required value={f.m} onChange={set('m')} placeholder="What would you like to say?" /></label>
+          <button className="btn" type="submit">Send</button>
+        </form>
+        <div className="info tilt">
+          <h3>Let’s talk</h3>
+          <a href="tel:+919360242015">📞 +91 9360242015</a>
+          <a href={'mailto:' + EMAIL}>✉️ {EMAIL}</a>
+          <a href="https://linkedin.com/in/hariharan2619" target="_blank" rel="noopener noreferrer">🔗 linkedin.com/in/hariharan2619</a>
+          <a href="https://github.com/sjjjal" target="_blank" rel="noopener noreferrer">💻 github.com/sjjjal</a>
+        </div>
       </div>
-    </div>
+      <div className={'toast' + (ok ? ' show' : '')} role="status" aria-live="polite">
+        <span>✓</span>{ok}
+      </div>
+    </>
   )
 }
 

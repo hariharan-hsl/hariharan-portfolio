@@ -76,6 +76,9 @@ h2{font-size:clamp(28px,4.5vw,46px);margin-bottom:8px}
 @media(max-width:600px){#skills h2{margin-bottom:28px}.tech-filters{gap:9px;margin-bottom:28px}.tech-filter{padding:9px 15px;gap:8px;font-size:14px}.tech-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tech-card{min-height:160px;padding:10px 8px 12px;border-radius:16px}.tech-category{font-size:9px;letter-spacing:1px}.tech-icon{width:62px;height:62px;margin:10px 0;border-radius:14px}.tech-icon svg{width:36px;height:36px}.tech-card h3{font-size:14px}}
 .tag{display:inline-block;margin:3px 8px 0 0;font-size:13px;color:#7fd6ff}
 form{display:grid;gap:16px;background:var(--card);padding:28px;border-radius:22px;border:1px solid var(--line)}
+.toast{position:fixed;right:24px;bottom:24px;z-index:100;display:flex;align-items:center;gap:10px;padding:14px 18px;border:1px solid rgba(145,94,255,.7);border-radius:14px;background:#18132f;color:#fff;font-weight:600;box-shadow:0 16px 40px rgba(0,0,0,.35);opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .3s,transform .3s}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#22c55e;color:#fff}
 label{display:grid;gap:6px;font-weight:600;font-size:14px}
 input,textarea{background:var(--card2);color:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;font:inherit;outline:0;transition:.2s}
 input:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(145,94,255,.25)}
