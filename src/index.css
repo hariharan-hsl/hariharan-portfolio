@@ -79,6 +79,9 @@ form{display:grid;gap:16px;background:var(--card);padding:28px;border-radius:22p
 .toast{position:fixed;right:24px;bottom:24px;z-index:100;display:flex;align-items:center;gap:10px;padding:14px 18px;border:1px solid rgba(145,94,255,.7);border-radius:14px;background:#18132f;color:#fff;font-weight:600;box-shadow:0 16px 40px rgba(0,0,0,.35);opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .3s,transform .3s}
 .toast.show{opacity:1;transform:translateY(0)}
 .toast span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#22c55e;color:#fff}
+.toast.error{border-color:#f87171}
+.toast.error span{background:#ef4444}
+form button:disabled{opacity:.65;cursor:wait;transform:none}
 label{display:grid;gap:6px;font-weight:600;font-size:14px}
 input,textarea{background:var(--card2);color:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;font:inherit;outline:0;transition:.2s}
 input:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(145,94,255,.25)}

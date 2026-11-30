@@ -186,31 +186,43 @@ const Eye = () => (
 
 function Contact() {
   const [f, setF] = useState({ n: '', e: '', m: '' })
-  const [ok, setOk] = useState('')
+  const [notice, setNotice] = useState(null)
+  const [isSending, setIsSending] = useState(false)
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value })
 
   useEffect(() => {
-    if (!ok) return
-    const timer = window.setTimeout(() => setOk(''), 3000)
+    if (!notice) return
+    const timer = window.setTimeout(() => setNotice(null), 3000)
     return () => window.clearTimeout(timer)
-  }, [ok])
+  }, [notice])
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault()
-    const subject = encodeURIComponent(`Portfolio message from ${f.n}`)
-    const body = encodeURIComponent(`Name: ${f.n}\nEmail: ${f.e}\n\n${f.m}`)
-    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`
-    setOk('Email draft opened successfully!')
-    setF({ n: '', e: '', m: '' })
+    setIsSending(true)
+    setNotice(null)
+    try {
+      const response = await fetch('https://formspree.io/f/xjywqgkp', {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(e.currentTarget),
+      })
+      if (!response.ok) throw new Error('Form submission failed')
+      setNotice({ type: 'success', message: 'Message sent successfully!' })
+      setF({ n: '', e: '', m: '' })
+    } catch {
+      setNotice({ type: 'error', message: 'Could not send your message. Please try again.' })
+    } finally {
+      setIsSending(false)
+    }
   }
   return (
     <>
       <div className="contact">
         <form onSubmit={submit}>
-          <label>Your Name<input required value={f.n} onChange={set('n')} placeholder="What’s your name?" /></label>
-          <label>Your Email<input type="email" required value={f.e} onChange={set('e')} placeholder="What’s your email?" /></label>
-          <label>Your Message<textarea rows="5" required value={f.m} onChange={set('m')} placeholder="What would you like to say?" /></label>
-          <button className="btn" type="submit">Send</button>
+          <label>Your Name<input name="name" required value={f.n} onChange={set('n')} placeholder="What’s your name?" /></label>
+          <label>Your Email<input name="email" type="email" required value={f.e} onChange={set('e')} placeholder="What’s your email?" /></label>
+          <label>Your Message<textarea name="message" rows="5" required value={f.m} onChange={set('m')} placeholder="What would you like to say?" /></label>
+          <button className="btn" type="submit" disabled={isSending}>{isSending ? 'Sending…' : 'Send'}</button>
         </form>
         <div className="info tilt">
           <h3>Let’s talk</h3>
@@ -220,8 +232,8 @@ function Contact() {
           <a href="https://github.com/sjjjal" target="_blank" rel="noopener noreferrer">💻 github.com/sjjjal</a>
         </div>
       </div>
-      <div className={'toast' + (ok ? ' show' : '')} role="status" aria-live="polite">
-        <span>✓</span>{ok}
+      <div className={'toast' + (notice ? ' show' : '') + (notice && notice.type === 'error' ? ' error' : '')} role="status" aria-live="polite">
+        <span>{notice && notice.type === 'error' ? '!' : '✓'}</span>{notice ? notice.message : ''}
       </div>
     </>
   )
