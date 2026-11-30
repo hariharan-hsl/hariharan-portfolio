@@ -54,18 +54,18 @@ h2{font-size:clamp(28px,4.5vw,46px);margin-bottom:8px}
 .tech-filter:hover{border-color:var(--acc);transform:translateY(-2px)}
 .tech-filter span{min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:rgba(255,255,255,.1);display:grid;place-items:center;font-size:12px}
 .tech-filter.active{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 10px 24px rgba(145,94,255,.25)}
-.tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px}
-.tech-card{min-height:234px;padding:16px 18px 20px;border-radius:26px;display:flex;flex-direction:column;align-items:center;text-align:center;transition:transform .15s,box-shadow .3s,border-color .25s,background .25s}
+.tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:16px}
+.tech-card{min-height:190px;padding:12px 14px 16px;border-radius:20px;display:flex;flex-direction:column;align-items:center;text-align:center;transition:transform .15s,box-shadow .3s,border-color .25s,background .25s}
 .tech-card:hover{border-color:var(--acc);background:radial-gradient(ellipse at 50% 45%,rgba(145,94,255,.2),var(--card) 75%)}
 .tech-category{align-self:flex-start;color:#736c92;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
-.tech-icon{width:92px;height:92px;margin:16px 0;border-radius:24px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.05);display:grid;place-items:center;transition:transform .25s,box-shadow .25s}
-.tech-icon svg{width:52px;height:52px}
+.tech-icon{width:72px;height:72px;margin:12px 0;border-radius:18px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.05);display:grid;place-items:center;transition:transform .25s,box-shadow .25s}
+.tech-icon svg{width:44px;height:44px}
 .tech-icon>span{color:#cbb8ff;font-size:20px;font-weight:800;letter-spacing:-.5px}
 .tech-card:hover .tech-icon{transform:translateY(-3px);box-shadow:0 0 25px rgba(145,94,255,.22)}
-.tech-card h3{margin-top:auto;font-size:17px;line-height:1.35}
+.tech-card h3{margin-top:auto;font-size:15px;line-height:1.35}
 .soft-skills{margin-top:34px}
 .soft-skills h3{font-size:18px;margin-bottom:12px}
-@media(max-width:600px){#skills h2{margin-bottom:28px}.tech-filters{gap:9px;margin-bottom:28px}.tech-filter{padding:9px 15px;gap:8px;font-size:14px}.tech-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tech-card{min-height:200px;padding:14px 10px 16px}.tech-category{font-size:9px;letter-spacing:1px}.tech-icon{width:78px;height:78px;margin:14px 0}.tech-icon svg{width:44px;height:44px}.tech-card h3{font-size:15px}}
+@media(max-width:600px){#skills h2{margin-bottom:28px}.tech-filters{gap:9px;margin-bottom:28px}.tech-filter{padding:9px 15px;gap:8px;font-size:14px}.tech-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tech-card{min-height:160px;padding:10px 8px 12px;border-radius:16px}.tech-category{font-size:9px;letter-spacing:1px}.tech-icon{width:62px;height:62px;margin:10px 0;border-radius:14px}.tech-icon svg{width:36px;height:36px}.tech-card h3{font-size:14px}}
 .tag{display:inline-block;margin:3px 8px 0 0;font-size:13px;color:#7fd6ff}
 form{display:grid;gap:16px;background:var(--card);padding:28px;border-radius:22px;border:1px solid var(--line)}
 label{display:grid;gap:6px;font-weight:600;font-size:14px}
