@@ -61,6 +61,9 @@ const PROJECTS = [
   { cls: 'p5', name: 'Brain Tumor Detection', sub: 'Deep Learning Project', live: '',
     pts: ['Classifies brain MRI images to detect tumors', 'Image preprocessing and CNN-based model training', 'Evaluates model accuracy on test images'],
     tags: ['python', 'deeplearning', 'cnn'] },
+  { cls: 'p6', name: 'House Construction', sub: 'Construction Management Platform', live: '',
+    pts: ['Browse house construction plans and project services', 'Manage construction projects, materials and customer requirements', 'Track project updates through a responsive React interface', 'REST APIs and project data managed with Node.js and MongoDB'],
+    tags: ['react', 'tailwind', 'node', 'mongodb'] },
 ]
 /* ================================= */
 
@@ -213,9 +216,13 @@ function Contact() {
 export default function App() {
   const typed = useTyping(WORDS)
   const [activeTechCategory, setActiveTechCategory] = useState('All')
+  const [showAllSkills, setShowAllSkills] = useState(false)
   const visibleTech = activeTechCategory === 'All'
     ? TECH_STACK
     : TECH_STACK.filter(({ category }) => category === activeTechCategory)
+  const displayedTech = activeTechCategory === 'All' && !showAllSkills
+    ? visibleTech.slice(0, 8)
+    : visibleTech
   return (
     <>
       <Stars />
@@ -252,7 +259,10 @@ export default function App() {
                   type="button"
                   key={category}
                   aria-pressed={activeTechCategory === category}
-                  onClick={() => setActiveTechCategory(category)}
+                  onClick={() => {
+                    setActiveTechCategory(category)
+                    setShowAllSkills(false)
+                  }}
                 >
                   {category}<span>{count}</span>
                 </button>
@@ -260,7 +270,7 @@ export default function App() {
             })}
           </div>
           <div className="tech-grid">
-            {visibleTech.map((skill) => {
+            {displayedTech.map((skill) => {
               const logo = L.find(([name]) => name === skill.logo)
               return (
                 <Tilt key={skill.name} className="tech-card">
@@ -275,6 +285,19 @@ export default function App() {
               )
             })}
           </div>
+          {activeTechCategory === 'All' && visibleTech.length > 8 && (
+            <div className="more-skills">
+              <button
+                className="more-skills-btn"
+                type="button"
+                onClick={() => setShowAllSkills((current) => !current)}
+                aria-expanded={showAllSkills}
+              >
+                {showAllSkills ? 'Show fewer skills' : 'View all skills'}
+                <span aria-hidden="true">{showAllSkills ? '−' : '+'}</span>
+              </button>
+            </div>
+          )}
           <div className="soft-skills">
             <h3>Soft Skills</h3>
             <div className="chips">{SOFT_SKILLS.map((skill) => <span className="chip" key={skill}>{skill}</span>)}</div>
