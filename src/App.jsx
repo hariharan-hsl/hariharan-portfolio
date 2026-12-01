@@ -8,7 +8,7 @@ const EMAIL = 'hariharanhsl366@gmail.com'
 const GMAIL_LINK = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}`
 const WORDS = ['Full Stack Developer', 'MERN Stack Developer', 'React.js Developer', 'UI/UX Enthusiast']
 const NAV = [['about', 'About'], ['skills', 'Skills'], ['work', 'Experience'], ['projects', 'Projects'], ['contact', 'Contact']]
-const STATS = [['6', 'Internships'], ['7', 'Projects Built'], ['8.00', 'CGPA'], ['2026', 'B.Tech Graduate']]
+const STATS = [['6', 'Internships'], ['6', 'Projects Built'], ['8.00', 'CGPA'], ['2026', 'B.Tech Graduate']]
 const TECH_STACK = [
   { category: 'Frontend', name: 'HTML5', logo: 'HTML5' },
   { category: 'Frontend', name: 'CSS3', logo: 'CSS3' },
@@ -53,9 +53,6 @@ const PROJECTS = [
   { cls: 'p2', name: 'FlixStream', sub: 'OTT Streaming Platform', live: '',
     pts: ['Responsive React interface for browsing content', 'Frontend connected to Node.js and Express.js REST APIs', 'Content data managed in MongoDB'],
     tags: ['mongodb', 'express', 'react', 'node'] },
-  { cls: 'p3', name: 'Hospital Appointment Booking', sub: 'Frontend System', live: '',
-    pts: ['Responsive booking interface', 'Form validation and user-friendly navigation', 'Interactive UI features for booking'],
-    tags: ['html', 'css', 'javascript'] },
   { cls: 'p4', name: 'Stock Prediction', sub: 'Machine Learning Project', live: '',
     pts: ['Predicts stock price trends from historical market data', 'Data preprocessing, model training and evaluation in Python', 'Visualises actual vs predicted prices'],
     tags: ['python', 'machinelearning', 'datavisualization'] },
