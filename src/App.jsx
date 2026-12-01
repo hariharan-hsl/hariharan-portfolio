@@ -8,7 +8,7 @@ const EMAIL = 'hariharanhsl366@gmail.com'
 const GMAIL_LINK = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}`
 const WORDS = ['Full Stack Developer', 'MERN Stack Developer', 'React.js Developer', 'UI/UX Enthusiast']
 const NAV = [['about', 'About'], ['skills', 'Skills'], ['work', 'Experience'], ['projects', 'Projects'], ['contact', 'Contact']]
-const STATS = [['6', 'Internships'], ['5', 'Projects Built'], ['8.00', 'CGPA'], ['2026', 'B.Tech Graduate']]
+const STATS = [['6', 'Internships'], ['7', 'Projects Built'], ['8.00', 'CGPA'], ['2026', 'B.Tech Graduate']]
 const TECH_STACK = [
   { category: 'Frontend', name: 'HTML5', logo: 'HTML5' },
   { category: 'Frontend', name: 'CSS3', logo: 'CSS3' },
@@ -65,6 +65,9 @@ const PROJECTS = [
   { cls: 'p6', name: 'House Construction', sub: 'Construction Management Platform', live: '',
     pts: ['Browse house construction plans and project services', 'Manage construction projects, materials and customer requirements', 'Track project updates through a responsive React interface', 'REST APIs and project data managed with Node.js and MongoDB'],
     tags: ['react', 'tailwind', 'node', 'mongodb'] },
+  { cls: 'p7', name: 'HealthCare+', sub: 'Healthcare Appointment Platform', live: 'https://healthcare-roan-rho.vercel.app/',
+    pts: ['Find top doctors and browse healthcare professionals', 'Book appointments online through a responsive interface', 'Manage health-related appointments and patient information', 'Connected to a backend API for healthcare data'],
+    tags: ['react', 'healthcare', 'restapi', 'responsive'] },
 ]
 /* ================================= */
 
@@ -119,6 +122,7 @@ function Tilt({ className = '', children }) {
       {children}
     </div>
   )
+  
 }
 
 function Stars() {

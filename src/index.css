@@ -59,6 +59,7 @@ h2{font-size:clamp(28px,4.5vw,46px);margin-bottom:8px}
 .p4{background-image:url("./assets/stock.jpg")}
 .p5{background-image:url("./assets/brain-tumor.jpg")}
 .p6{background-image:url("./assets/house-construction.jpg")}
+.p7{background-image:url("./assets/hospital.jpg")}
 #skills h2{font-size:clamp(42px,7vw,72px);line-height:1.05;letter-spacing:-.04em;margin:4px 0 38px}
 .tech-filters{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 42px}
 .tech-filter{display:inline-flex;align-items:center;gap:12px;padding:10px 22px;border:1px solid #343149;border-radius:999px;background:transparent;color:#dfd9ff;font:inherit;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
