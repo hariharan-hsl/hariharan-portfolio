@@ -59,7 +59,7 @@ const PROJECTS = [
   { cls: 'p5', name: 'Brain Tumor Detection', sub: 'Deep Learning Project', live: '',
     pts: ['Classifies brain MRI images to detect tumors', 'Image preprocessing and CNN-based model training', 'Evaluates model accuracy on test images'],
     tags: ['python', 'deeplearning', 'cnn'] },
-  { cls: 'p6', name: 'House Construction', sub: 'Construction Management Platform', live: '',
+  { cls: 'p6', name: 'House Construction', sub: 'Construction Management Platform', live: 'https://econext-greenhouse.vercel.app/',
     pts: ['Browse house construction plans and project services', 'Manage construction projects, materials and customer requirements', 'Track project updates through a responsive React interface', 'REST APIs and project data managed with Node.js and MongoDB'],
     tags: ['react', 'tailwind', 'node', 'mongodb'] },
   { cls: 'p7', name: 'HealthCare+', sub: 'Healthcare Appointment Platform', live: 'https://healthcare-roan-rho.vercel.app/',
@@ -99,8 +99,9 @@ function useTyping(words) {
 
 function Section({ id, k, title, children }) {
   const r = useReveal()
+  const cls = 'rv' + (id === 'projects' ? ' projects-media' : '')
   return (
-    <section id={id} ref={r} className="rv">
+    <section id={id} ref={r} className={cls}>
       <p className="k">{k}</p>
       <h2>{title}</h2>
       {children}
