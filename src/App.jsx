@@ -47,7 +47,7 @@ const JOBS = [
 ]
 // live: paste your deployed project URL to activate the eye button
 const PROJECTS = [
-  { cls: 'p1', name: 'BlueShell', sub: 'E-Commerce Platform', live: '',
+  { cls: 'p1', name: 'BlueShell', sub: 'E-Commerce Platform', live: 'https://blueshell.onrender.com/',
     pts: ['Product browsing, order management and inventory tracking', 'REST APIs with Node.js, Express.js and Mongoose', 'JWT authentication with role-based authorization', 'Stock validation and order status tracking'],
     tags: ['react', 'tailwind', 'node', 'mongodb', 'jwt'] },
   { cls: 'p2', name: 'FlixStream', sub: 'OTT Streaming Platform', live: '',
