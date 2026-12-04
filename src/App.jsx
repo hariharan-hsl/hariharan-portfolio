@@ -355,16 +355,31 @@ export default function App() {
           </div>
         </Section>
 
-        <Section id="projects" k="My work" title="Projects.">
-          <div className="grid">
-            {PROJECTS.map((p) => (
-              <Tilt key={p.name} className={'pcard ' + p.cls}>
-                <a className="eye" href={p.live || '#contact'} title="Live link" aria-label={'Live link for ' + p.name}
-                  {...(p.live ? { target: '_blank', rel: 'noopener noreferrer' } : {})}><Eye /></a>
-                <h3>{p.name}</h3>
-                <p style={{ color: '#dfd9ff' }}>{p.sub}</p>
-                <ul>{p.pts.map((x) => <li key={x}>{x}</li>)}</ul>
-                {p.tags.map((t) => <span className="tag" key={t}>#{t}</span>)}
+        <Section id="projects" k="Selected work" title={<>Projects I&apos;m <span>proud of</span></>}>
+          <div className="project-grid">
+            {PROJECTS.map((p, index) => (
+              <Tilt key={p.name} className={'project-card ' + p.cls}>
+                <div className="project-image">
+                  <span className="project-number">{String(index + 1).padStart(2, '0')}</span>
+                  <span className="project-status">{p.live ? 'Live project' : 'Case study'}</span>
+                </div>
+                <div className="project-body">
+                  <p className="project-subtitle">{p.sub}</p>
+                  <div className="project-title-row">
+                    <h3>{p.name}</h3>
+                    <a className="project-link" href={p.live || '#contact'}
+                      {...(p.live ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                      aria-label={`Open ${p.name}`}>
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M7 17 17 7M8 7h9v9" />
+                      </svg>
+                    </a>
+                  </div>
+                  <p className="project-description">{p.pts[0]}.</p>
+                  <div className="project-tags">
+                    {p.tags.map((t) => <span key={t}>{t}</span>)}
+                  </div>
+                </div>
               </Tilt>
             ))}
           </div>
