@@ -50,7 +50,7 @@ const PROJECTS = [
   { cls: 'p1', name: 'BlueShell', sub: 'E-Commerce Platform', live: 'https://blueshell.onrender.com/',
     pts: ['Product browsing, order management and inventory tracking', 'REST APIs with Node.js, Express.js and Mongoose', 'JWT authentication with role-based authorization', 'Stock validation and order status tracking'],
     tags: ['react', 'tailwind', 'node', 'mongodb', 'jwt'] },
-  { cls: 'p2', name: 'FlixStream', sub: 'OTT Streaming Platform', live: '',
+  { cls: 'p2', name: 'FlixStream', sub: 'OTT Streaming Platform', live: 'https://flixstream-ott-project.vercel.app/',
     pts: ['Responsive React interface for browsing content', 'Frontend connected to Node.js and Express.js REST APIs', 'Content data managed in MongoDB'],
     tags: ['mongodb', 'express', 'react', 'node'] },
   { cls: 'p4', name: 'Stock Prediction', sub: 'Machine Learning Project', live: '',
