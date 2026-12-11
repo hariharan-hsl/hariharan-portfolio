@@ -50,7 +50,7 @@ const PROJECTS = [
   { cls: 'p1', name: 'BlueShell', sub: 'E-Commerce Platform', live: 'https://blueshell-5vcx.onrender.com/',
     pts: ['Product browsing, order management and inventory tracking', 'REST APIs with Node.js, Express.js and Mongoose', 'JWT authentication with role-based authorization', 'Stock validation and order status tracking'],
     tags: ['react', 'tailwind', 'node', 'mongodb', 'jwt'] },
-  { cls: 'p2', name: 'FlixStream', sub: 'OTT Streaming Platform', live: '',
+  { cls: 'p2', name: 'FlixStream', sub: 'OTT Streaming Platform', live: 'https://flixstream-ott-project.vercel.app/',
     pts: ['Responsive React interface for browsing content', 'Frontend connected to Node.js and Express.js REST APIs', 'Content data managed in MongoDB'],
     tags: ['mongodb', 'express', 'react', 'node'] },
   { cls: 'p4', name: 'Stock Prediction', sub: 'Machine Learning Project', live: '',
@@ -59,7 +59,7 @@ const PROJECTS = [
   { cls: 'p5', name: 'Brain Tumor Detection', sub: 'Deep Learning Project', live: '',
     pts: ['Classifies brain MRI images to detect tumors', 'Image preprocessing and CNN-based model training', 'Evaluates model accuracy on test images'],
     tags: ['python', 'deeplearning', 'cnn'] },
-  { cls: 'p6', name: 'House Construction', sub: 'Construction Management Platform', live: '',
+  { cls: 'p6', name: 'House Construction', sub: 'Construction Management Platform', live: 'https://econext-greenhouse.vercel.app/',
     pts: ['Browse house construction plans and project services', 'Manage construction projects, materials and customer requirements', 'Track project updates through a responsive React interface', 'REST APIs and project data managed with Node.js and MongoDB'],
     tags: ['react', 'tailwind', 'node', 'mongodb'] },
   { cls: 'p7', name: 'HealthCare+', sub: 'Healthcare Appointment Platform', live: 'https://healthcare-roan-rho.vercel.app/',
@@ -99,8 +99,9 @@ function useTyping(words) {
 
 function Section({ id, k, title, children }) {
   const r = useReveal()
+  const cls = 'rv' + (id === 'projects' ? ' projects-media' : '')
   return (
-    <section id={id} ref={r} className="rv">
+    <section id={id} ref={r} className={cls}>
       <p className="k">{k}</p>
       <h2>{title}</h2>
       {children}
@@ -354,16 +355,31 @@ export default function App() {
           </div>
         </Section>
 
-        <Section id="projects" k="My work" title="Projects.">
-          <div className="grid">
-            {PROJECTS.map((p) => (
-              <Tilt key={p.name} className={'pcard ' + p.cls}>
-                <a className="eye" href={p.live || '#contact'} title="Live link" aria-label={'Live link for ' + p.name}
-                  {...(p.live ? { target: '_blank', rel: 'noopener noreferrer' } : {})}><Eye /></a>
-                <h3>{p.name}</h3>
-                <p style={{ color: '#dfd9ff' }}>{p.sub}</p>
-                <ul>{p.pts.map((x) => <li key={x}>{x}</li>)}</ul>
-                {p.tags.map((t) => <span className="tag" key={t}>#{t}</span>)}
+        <Section id="projects" k="Selected work" title={<>Projects I&apos;m <span>proud of</span></>}>
+          <div className="project-grid">
+            {PROJECTS.map((p, index) => (
+              <Tilt key={p.name} className={'project-card ' + p.cls}>
+                <div className="project-image">
+                  <span className="project-number">{String(index + 1).padStart(2, '0')}</span>
+                  <span className="project-status">{p.live ? 'Live project' : 'Case study'}</span>
+                </div>
+                <div className="project-body">
+                  <p className="project-subtitle">{p.sub}</p>
+                  <div className="project-title-row">
+                    <h3>{p.name}</h3>
+                    <a className="project-link" href={p.live || '#contact'}
+                      {...(p.live ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                      aria-label={`Open ${p.name}`}>
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M7 17 17 7M8 7h9v9" />
+                      </svg>
+                    </a>
+                  </div>
+                  <p className="project-description">{p.pts[0]}.</p>
+                  <div className="project-tags">
+                    {p.tags.map((t) => <span key={t}>{t}</span>)}
+                  </div>
+                </div>
               </Tilt>
             ))}
           </div>
