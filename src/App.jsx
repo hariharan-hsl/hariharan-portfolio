@@ -3,7 +3,8 @@ import * as THREE from 'three'
 import photo from './assets/profile.jpg'
 import { L } from './logos'
 
-/* ====== EDIT YOUR DATA HERE ====== */
+
+/* EDIT YOUR DATA HERE  */
 const EMAIL = 'hariharanhsl366@gmail.com'
 const GMAIL_LINK = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}`
 const WORDS = ['Full Stack Developer', 'MERN Stack Developer', 'React.js Developer', 'UI/UX Enthusiast']
@@ -38,7 +39,7 @@ const TECH_STACK = [
 const TECH_CATEGORIES = ['All', ...new Set(TECH_STACK.map(({ category }) => category))]
 const SOFT_SKILLS = ['Problem Solving', 'UI/UX Thinking', 'Adaptability', 'Team Collaboration', 'Continuous Learning']
 const JOBS = [
-  ['MERN Full Stack Development Intern', 'Relie-Tech · Pondicherry', 'Gaining practical knowledge in MongoDB, Express.js, Node.js and React.js for full-stack development.'],
+  ['MERN Full Stack Development Intern', 'Relie-Tech Â· Pondicherry', 'Gaining practical knowledge in MongoDB, Express.js, Node.js and React.js for full-stack development.'],
   ['JavaScript Intern', 'BrightTech'],
   ['UI/UX Design Intern', 'Highkon Medias'],
   ['React.js Intern', 'NoviTech'],
@@ -47,7 +48,7 @@ const JOBS = [
 ]
 // live: paste your deployed project URL to activate the eye button
 const PROJECTS = [
-  { cls: 'p1', name: 'BlueShell', sub: 'E-Commerce Platform', live: 'https://blueshell.onrender.com/',
+  { cls: 'p1', name: 'BlueShell', sub: 'E-Commerce Platform', live: 'https://blue-shell-main-mhix.vercel.app/',
     pts: ['Product browsing, order management and inventory tracking', 'REST APIs with Node.js, Express.js and Mongoose', 'JWT authentication with role-based authorization', 'Stock validation and order status tracking'],
     tags: ['react', 'tailwind', 'node', 'mongodb', 'jwt'] },
   { cls: 'p2', name: 'FlixStream', sub: 'OTT Streaming Platform', live: 'https://flixstream-ott-project.vercel.app/',
@@ -222,21 +223,21 @@ function Contact() {
     <>
       <div className="contact">
         <form onSubmit={submit}>
-          <label>Your Name<input name="name" required value={f.n} onChange={set('n')} placeholder="What’s your name?" /></label>
-          <label>Your Email<input name="email" type="email" required value={f.e} onChange={set('e')} placeholder="What’s your email?" /></label>
+          <label>Your Name<input name="name" required value={f.n} onChange={set('n')} placeholder="Whatâ€™s your name?" /></label>
+          <label>Your Email<input name="email" type="email" required value={f.e} onChange={set('e')} placeholder="Whatâ€™s your email?" /></label>
           <label>Your Message<textarea name="message" rows="5" required value={f.m} onChange={set('m')} placeholder="What would you like to say?" /></label>
-          <button className="btn" type="submit" disabled={isSending}>{isSending ? 'Sending…' : 'Send'}</button>
+          <button className="btn" type="submit" disabled={isSending}>{isSending ? 'Sendingâ€¦' : 'Send'}</button>
         </form>
         <div className="info tilt">
-          <h3>Let’s talk</h3>
-          <a href="tel:+919360242015">📞 +91 9360242015</a>
-          <a href={GMAIL_LINK} target="_blank" rel="noopener noreferrer">✉️ {EMAIL}</a>
-          <a href="https://linkedin.com/in/hariharan2619" target="_blank" rel="noopener noreferrer">🔗 linkedin.com/in/hariharan2619</a>
-          <a href="https://github.com/hariharan-hsl/" target="_blank" rel="noopener noreferrer">💻 github.com/hariharan-hsl</a>
+          <h3>Letâ€™s talk</h3>
+          <a href="tel:+919360242015">ðŸ“ž +91 9360242015</a>
+          <a href={GMAIL_LINK} target="_blank" rel="noopener noreferrer">âœ‰ï¸ {EMAIL}</a>
+          <a href="https://linkedin.com/in/hariharan2619" target="_blank" rel="noopener noreferrer">ðŸ”— linkedin.com/in/hariharan2619</a>
+          <a href="https://github.com/hariharan-hsl/" target="_blank" rel="noopener noreferrer">ðŸ’» github.com/hariharan-hsl</a>
         </div>
       </div>
       <div className={'toast' + (notice ? ' show' : '') + (notice && notice.type === 'error' ? ' error' : '')} role="status" aria-live="polite">
-        <span>{notice && notice.type === 'error' ? '!' : '✓'}</span>{notice ? notice.message : ''}
+        <span>{notice && notice.type === 'error' ? '!' : 'âœ“'}</span>{notice ? notice.message : ''}
       </div>
     </>
   )
@@ -263,7 +264,7 @@ export default function App() {
         <section className="hero">
           <div className="bar"><i /><u /></div>
           <div>
-            <h1>Hi, I’m <span>Hariharan</span></h1>
+            <h1>Hi, Iâ€™m <span>Hariharan</span></h1>
             <p className="sub"><span className="cur">{typed}</span></p>
             <p className="about" style={{ fontSize: 15 }}>I build scalable, responsive web apps with the MERN stack: clean APIs, secure authentication and dynamic UIs.</p>
             <div className="btns"><a className="btn" href={`${import.meta.env.BASE_URL}Hariharan.pdf`} download="Hariharan.pdf">Resume</a><a className="btn o" href="#projects">View Projects</a></div>
@@ -337,7 +338,7 @@ export default function App() {
                 aria-expanded={showAllSkills}
               >
                 {showAllSkills ? 'Show fewer skills' : 'View all skills'}
-                <span aria-hidden="true">{showAllSkills ? '−' : '+'}</span>
+                <span aria-hidden="true">{showAllSkills ? 'âˆ’' : '+'}</span>
               </button>
             </div>
           )}
@@ -346,6 +347,7 @@ export default function App() {
             <div className="chips">{SOFT_SKILLS.map((skill) => <span className="chip" key={skill}>{skill}</span>)}</div>
           </div>
         </Section>
+
 
         <Section id="work" k="What I have done so far" title="Experience.">
           <div className="tl">
@@ -385,8 +387,8 @@ export default function App() {
           </div>
           <div className="tilt" style={{ marginTop: 34 }}>
             <h3>Education</h3>
-            <p style={{ color: '#dfd9ff', marginTop: 6 }}>B.Tech – Information Technology · 2022 – 2026</p>
-            <p style={{ color: 'var(--mut)' }}>Pondicherry University – Raak College of Engineering and Technology, Puducherry · CGPA 8.00</p>
+            <p style={{ color: '#dfd9ff', marginTop: 6 }}>B.Tech â€“ Information Technology Â· 2022 â€“ 2026</p>
+            <p style={{ color: 'var(--mut)' }}>Pondicherry University â€“ Raak College of Engineering and Technology, Puducherry Â· CGPA 8.00</p>
           </div>
         </Section>
 
@@ -394,7 +396,7 @@ export default function App() {
           <Contact />
         </Section>
       </main>
-      <footer>© 2026 Hariharan · Full Stack Developer</footer>
+      <footer>Â© 2026 Hariharan Â· Full Stack Developer</footer>
     </>
   )
 }

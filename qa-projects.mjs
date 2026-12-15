@@ -5,6 +5,7 @@ export default async function run(page) {
     await page.mouse.wheel(0, 500);
     await page.waitForTimeout(500);
   }
+  
 
   // dump every <img> inside the projects section with full state
   const report = await page.evaluate(() =>
